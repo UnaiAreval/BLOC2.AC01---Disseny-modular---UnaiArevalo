@@ -55,18 +55,7 @@ public class Program
 
         do
         {
-            do
-            {
-                Console.Clear();
-                if (!validInput)
-                {
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine(NoValidInput);
-                }
-                Console.ForegroundColor = ConsoleColor.Green;
-                Console.Write(ExercicesMenu);
-                validInput = Int32.TryParse(Console.ReadLine(), out optionChose);
-            } while (!validInput);
+            AskForInteger(out optionChose, ref validInput, ExercicesMenu, NoValidInput);
 
             switch (optionChose)
             {
@@ -74,18 +63,7 @@ public class Program
                     stop = true;
                     break;
                 case 1:
-                    do
-                    {
-                        Console.Clear();
-                        if (!validInput)
-                        {
-                            Console.ForegroundColor = ConsoleColor.Red;
-                            Console.WriteLine(NoValidInput);
-                        }
-                        Console.ForegroundColor = ConsoleColor.Green;
-                        Console.Write(MsgEnterNum);
-                        validInput = Int32.TryParse(Console.ReadLine(), out num);
-                    } while (!validInput);
+                    AskForInteger(out num, ref validInput, MsgEnterNum, NoValidInput);
 
                     Console.WriteLine(NumInRange(num, Max, Min) ? MsgInRange : MsgNotInRange);
                     break;
